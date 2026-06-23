@@ -47,15 +47,27 @@ Deploys automatically on every push to `main` via GitHub Actions.
 1. Push to GitHub:
    ```bash
    git add .
-   git commit -m "Initial KanaType release"
-   git push -u origin main
+   git commit -m "Enable GitHub Pages deployment"
+   git push
    ```
 
-2. On GitHub, go to **Settings → Pages**.
+2. **Enable Pages** (required — fixes the 404 error):
+   - Open [github.com/Cliftan/Kanatype/settings/pages](https://github.com/Cliftan/Kanatype/settings/pages)
+   - Under **Build and deployment → Source**, select **GitHub Actions**
+   - If you don't see that option, make sure the repo is **Public** (Settings → General → Danger Zone → Change visibility)
 
-3. Set **Source** to **GitHub Actions**.
+3. Re-run the deploy:
+   - Go to **Actions** → **Deploy to GitHub Pages** → **Run workflow**
 
-4. Wait for the **Deploy to GitHub Pages** workflow to finish (check the **Actions** tab).
+4. Wait ~1–2 minutes for the workflow to finish.
+
+### Troubleshooting
+
+| Error | Fix |
+|-------|-----|
+| `Failed to create deployment (status: 404)` | Pages isn't enabled yet — complete step 2 above |
+| No **GitHub Actions** source option | Repo must be **Public** (free Pages) or you need GitHub Pro for private repos |
+| Site loads but is blank | Hard-refresh (`Ctrl+Shift+R`) — assets use the `/Kanatype/` base path |
 
 ## How to Type
 
