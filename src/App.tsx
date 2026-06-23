@@ -8,7 +8,6 @@ import { ResultsModal } from './components/ResultsModal'
 import { KanaChartPage } from './components/KanaChartPage'
 import { HistoryPage } from './components/HistoryPage'
 import { ShortcutsPage } from './components/ShortcutsPage'
-import { DailyChallengeBanner } from './components/DailyChallengeBanner'
 import { useTypingEngine } from './hooks/useTypingEngine'
 import { useSound } from './hooks/useSound'
 import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts'
@@ -103,14 +102,6 @@ function App() {
     setSettings(updated)
   }, [settings.soundEnabled])
 
-  const handleStartDaily = useCallback(() => {
-    setIsDaily(true)
-    resultSaved.current = false
-    setShowResults(false)
-    setPage('test')
-    engine.restart({ daily: true })
-  }, [engine])
-
   useKeyboardShortcuts({
     onRestart: handleRestart,
     onShowShortcuts: () => setPage('shortcuts'),
@@ -129,8 +120,6 @@ function App() {
       <main className="flex-1 flex flex-col">
         {page === 'test' && (
           <div className="flex-1 flex flex-col items-center justify-center px-4 pb-12">
-            <DailyChallengeBanner onStart={handleStartDaily} />
-
             <div className="mb-8">
               <ModeSelector
                 mode={settings.mode}
